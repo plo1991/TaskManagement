@@ -57,7 +57,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// app.UseHttpsRedirection(); // Desabilitado para Docker
+// HTTPS redirection desabilitado para compatibilidade com Docker
 app.UseCors("AllowAll");
 app.UseAuthorization();
 app.MapControllers();

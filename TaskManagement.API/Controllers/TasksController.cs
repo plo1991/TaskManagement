@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskManagement.API.DTOs;
+using TaskManagement.API.Exceptions;
 using TaskManagement.API.Services;
 
 namespace TaskManagement.API.Controllers;
@@ -52,9 +53,13 @@ public class TasksController : ControllerBase
             var task = await _taskService.CreateTaskAsync(createTaskDto, userId);
             return CreatedAtAction(nameof(GetTask), new { id = task.Id, userId = userId }, task);
         }
-        catch (InvalidOperationException ex)
+        catch (BusinessException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 
@@ -72,9 +77,13 @@ public class TasksController : ControllerBase
             var task = await _taskService.UpdateTaskAsync(id, updateTaskDto, userId);
             return Ok(task);
         }
-        catch (InvalidOperationException ex)
+        catch (BusinessException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 
@@ -105,9 +114,13 @@ public class TasksController : ControllerBase
             var comment = await _taskService.AddCommentAsync(createCommentDto, userId);
             return CreatedAtAction(nameof(GetTask), new { id = createCommentDto.TaskId, userId = userId }, comment);
         }
-        catch (InvalidOperationException ex)
+        catch (BusinessException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskManagement.API.DTOs;
+using TaskManagement.API.Exceptions;
 using TaskManagement.API.Services;
 
 namespace TaskManagement.API.Controllers;
@@ -65,7 +66,7 @@ public class ProjectsController : ControllerBase
 
             return NoContent();
         }
-        catch (InvalidOperationException ex)
+        catch (BusinessException ex)
         {
             return BadRequest(new { message = ex.Message });
         }
